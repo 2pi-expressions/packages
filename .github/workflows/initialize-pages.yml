@@ -1,0 +1,50 @@
+# SPDX-FileCopyrightText: 2026 The 2pi Expressions Package Feeds Authors
+# SPDX-License-Identifier: Apache-2.0
+
+name: Initialize Cloudflare Pages
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: cloudflare-pages-initialization
+  cancel-in-progress: false
+
+jobs:
+  initialize:
+    if: github.repository == '2pi-expressions/packages' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Create or verify the Direct Upload project
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ ! "$CLOUDFLARE_ACCOUNT_ID" =~ ^[a-fA-F0-9]{32}$ || -z "$CLOUDFLARE_API_TOKEN" ]]; then
+            echo "Set CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_API_TOKEN in the repository's Actions secrets." >&2
+            exit 1
+          fi
+          project=2pi-expressions-packages
+          api="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects"
+          response="$(mktemp)"
+          trap 'rm -f "$response"' EXIT
+          headers=(--header "Authorization: Bearer $CLOUDFLARE_API_TOKEN")
+          status="$(curl --silent --show-error --max-time 30 "${headers[@]}"             --output "$response" --write-out '%{http_code}' "$api/$project")"
+          if [[ "$status" == 404 ]]; then
+            status="$(curl --silent --show-error --max-time 30 "${headers[@]}"               --json '{"name":"2pi-expressions-packages","production_branch":"main"}'               --output "$response" --write-out '%{http_code}' "$api")"
+          fi
+          if [[ "$status" != 2* ]]; then
+            printf 'Cloudflare Pages authorization or project setup failed (HTTP %s).\n' "$status" >&2
+            exit 1
+          fi
+          jq -e --arg project "$project" '
+            .success and .result.name == $project and .result.production_branch == "main"
+                and .result.source == null and (.result.subdomain | test("^[a-z0-9-]+[.]pages[.]dev$"))
+          ' "$response" >/dev/null
+          hostname="$(jq -r '.result.subdomain' "$response")"
+          printf 'Cloudflare Pages project ready at https://%s\n' "$hostname" | tee -a "$GITHUB_STEP_SUMMARY"
