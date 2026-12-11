@@ -1,0 +1,48 @@
+Package: 2pih4j
+Architecture: amd64
+Version: 0.2.8.2612100214~beta-1
+Priority: optional
+Maintainer: The 2pi Expressions Authors
+Installed-Size: 11169
+Depends: libc6 (>= 2.35), zlib1g
+Filename: archive/code-humanizer-java/v0.2.8.2612100214-beta/2pih4j-0.2.8.2612100214-beta-linux-x86_64.deb
+Size: 9301980
+MD5sum: e24f90eb3c69f6e8c56ff71d714d299a
+SHA1: f6672862595184f3fd9272be4f39b84ede2f50e8
+SHA256: ae287f87b9f5c3d82c31c1728e4e1675c63ce34a4f9a7beceeb6817763aaf249
+SHA512: 6089a51353c8577b68a68fb0036d3ffa4138b6793eda3ddb8167f07bd83efc6bfda0ef7cf7b16cd4065122db8aaacf4672613dd99e95e19018f3de4ff7677f95
+Homepage: https://github.com/2pi-expressions/code-humanizer-java
+Description: Check and repair Java source layout.
+
+Package: diaglog
+Architecture: amd64
+Version: 0.1.9.2612100214~beta-1
+Priority: optional
+Maintainer: The 2pi Expressions Authors
+Installed-Size: 7910
+Depends: libc6 (>= 2.35), zlib1g
+Filename: archive/diaglog/v0.1.9.2612100214-beta/diaglog-0.1.9.2612100214-beta-linux-x86_64.deb
+Size: 5926044
+MD5sum: 104550254f176830d1d62441cff55df6
+SHA1: 5719794f56c3687b3341bef2642a5d1a77887ab0
+SHA256: bac2412dc4197a00a00e7e6416233c62aacb9308ff5e6cfc84f664475c67439a
+SHA512: 35b7c389a61d0c79b78f17c966760c4a60622369cebd23b00c1664d0dd9601c334bb18c2e90586e5bcf672f7a3f08fd5f21a8e69e3a2c3cc9943292ce638f50f
+Homepage: https://github.com/2pi-expressions/diaglog
+Description: Inspect and query diagnostic recordings.
+
+Package: diaglog-viewer
+Architecture: amd64
+Version: 0.1.9.2612100214~beta-1
+Priority: optional
+Maintainer: The 2pi Expressions Authors
+Installed-Size: 108380
+Depends: libc6 (>= 2.35), zlib1g, libgtk-3-0, libgl1, libfontconfig1, libfreetype6
+Filename: archive/diaglog/v0.1.9.2612100214-beta/diaglog-viewer-0.1.9.2612100214-beta-linux-x86_64.deb
+Size: 43145486
+MD5sum: 0359f968ca0b35ea1102556be2c3f1a8
+SHA1: 3c2ea310d76a80d37f2cef939b3cf488f30c033b
+SHA256: 283f87405c22b2f26771b52985a1585f9978b037c3ebfe14dbbf2258df4cd819
+SHA512: 6f5aa2e75bb76bdecf3cfc07b6c6401560dabf1e07e62633f17e032e11bc5f30829ff18a258a1d30eae3af404f74d3fb66445a14b96b0a8a5a833f995308b986
+Homepage: https://github.com/2pi-expressions/diaglog
+Description: Browse diagnostic recordings with the DiagLog desktop viewer.
+
