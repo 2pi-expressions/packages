@@ -1,0 +1,46 @@
+# SPDX-FileCopyrightText: 2026 The 2pi Expressions Package Feeds Authors
+# SPDX-License-Identifier: Apache-2.0
+
+name: Check desktop package feeds
+
+on:
+  push:
+    branches: [desktop-feed-check]
+
+permissions:
+  contents: read
+
+jobs:
+  homebrew:
+    runs-on: macos-15
+    timeout-minutes: 15
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: '1'
+    steps:
+      - name: Install from the public tap
+        run: |
+          brew tap 2pi-expressions/tools https://github.com/2pi-expressions/packages
+          brew install --cask 2pi-expressions/tools/diaglog 2pi-expressions/tools/diaglog-viewer 2pi-expressions/tools/2pih4j
+          diaglog --version
+          2pih4j --version
+          test -x /Applications/diaglog-viewer.app/Contents/MacOS/diaglog-viewer
+          brew upgrade --cask 2pi-expressions/tools/diaglog 2pi-expressions/tools/diaglog-viewer 2pi-expressions/tools/2pih4j
+  scoop:
+    runs-on: windows-2025
+    timeout-minutes: 15
+    steps:
+      - name: Install from the public bucket
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $ProgressPreference = 'SilentlyContinue'
+          $installer = Join-Path $env:RUNNER_TEMP 'scoop-install.ps1'
+          Invoke-WebRequest -Uri 'https://raw.githubusercontent.com/ScoopInstaller/Install/e983215f03f87e63e341337fe106fb5fc9c35bd1/install.ps1' -OutFile $installer
+          & $installer -RunAsAdmin -ScoopDir (Join-Path $env:RUNNER_TEMP 'scoop')
+          scoop bucket add twopi https://github.com/2pi-expressions/packages
+          scoop install twopi/diaglog twopi/diaglog-viewer twopi/2pih4j
+          diaglog --version
+          2pih4j --version
+          $viewer = Join-Path (scoop prefix diaglog-viewer) 'diaglog-viewer.exe'
+          if (-not (Test-Path $viewer)) { throw 'The portable viewer executable is missing.' }
+          scoop update diaglog diaglog-viewer 2pih4j
