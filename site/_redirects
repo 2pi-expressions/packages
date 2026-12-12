@@ -1,0 +1,12 @@
+/arch/x86_64/2pih4j-0.2.8.2612100214-beta-linux-x86_64.pkg.tar.zst https://github.com/2pi-expressions/code-humanizer-java/releases/download/v0.2.8.2612100214-beta/2pih4j-0.2.8.2612100214-beta-linux-x86_64.pkg.tar.zst 302
+/arch/x86_64/diaglog-0.1.9.2612100214-beta-linux-x86_64.pkg.tar.zst https://github.com/2pi-expressions/diaglog/releases/download/v0.1.9.2612100214-beta/diaglog-0.1.9.2612100214-beta-linux-x86_64.pkg.tar.zst 302
+/arch/x86_64/diaglog-viewer-0.1.9.2612100214-beta-linux-x86_64.pkg.tar.zst https://github.com/2pi-expressions/diaglog/releases/download/v0.1.9.2612100214-beta/diaglog-viewer-0.1.9.2612100214-beta-linux-x86_64.pkg.tar.zst 302
+/arch/aarch64/2pih4j-0.2.8.2612100214-beta-linux-arm64.pkg.tar.zst https://github.com/2pi-expressions/code-humanizer-java/releases/download/v0.2.8.2612100214-beta/2pih4j-0.2.8.2612100214-beta-linux-arm64.pkg.tar.zst 302
+/arch/aarch64/diaglog-0.1.9.2612100214-beta-linux-arm64.pkg.tar.zst https://github.com/2pi-expressions/diaglog/releases/download/v0.1.9.2612100214-beta/diaglog-0.1.9.2612100214-beta-linux-arm64.pkg.tar.zst 302
+/arch/aarch64/diaglog-viewer-0.1.9.2612100214-beta-linux-arm64.pkg.tar.zst https://github.com/2pi-expressions/diaglog/releases/download/v0.1.9.2612100214-beta/diaglog-viewer-0.1.9.2612100214-beta-linux-arm64.pkg.tar.zst 302
+/apt/archive/diaglog/:tag/:file https://github.com/2pi-expressions/diaglog/releases/download/:tag/:file 302
+/rpm/x86_64/archive/diaglog/:tag/:file https://github.com/2pi-expressions/diaglog/releases/download/:tag/:file 302
+/rpm/aarch64/archive/diaglog/:tag/:file https://github.com/2pi-expressions/diaglog/releases/download/:tag/:file 302
+/apt/archive/code-humanizer-java/:tag/:file https://github.com/2pi-expressions/code-humanizer-java/releases/download/:tag/:file 302
+/rpm/x86_64/archive/code-humanizer-java/:tag/:file https://github.com/2pi-expressions/code-humanizer-java/releases/download/:tag/:file 302
+/rpm/aarch64/archive/code-humanizer-java/:tag/:file https://github.com/2pi-expressions/code-humanizer-java/releases/download/:tag/:file 302

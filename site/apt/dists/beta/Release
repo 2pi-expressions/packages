@@ -1,0 +1,28 @@
+Valid-Until: Fri, 01 Jan 2027 23:59:27 GMT
+Architectures: amd64 arm64
+Codename: beta
+Components: main
+Date: Fri, 11 Dec 2026 23:59:32 +0000
+Label: 2pi Expressions
+Origin: 2pi Expressions
+Suite: beta
+MD5Sum:
+ 2cf807b5d736dbb249ee6895ec249a43             2204 main/binary-amd64/Packages
+ ddb116969573e6aba2b397095db357f1             1021 main/binary-amd64/Packages.gz
+ d3a8325071f8122aaf2f779025dec316             2201 main/binary-arm64/Packages
+ d9b420e4a136a496f90c13ddb0f3f6c7             1015 main/binary-arm64/Packages.gz
+SHA1:
+ 23d58c22f0623ec690e3d0d7e2456cfe1c688df6             2204 main/binary-amd64/Packages
+ 193f7db6f077e785d9b734af50885fb1c953e3b9             1021 main/binary-amd64/Packages.gz
+ 2171b45e61c9356e2a70899806cff50f15b4638c             2201 main/binary-arm64/Packages
+ ca2130088dc9839831bd85022388ea2437c2bbfa             1015 main/binary-arm64/Packages.gz
+SHA256:
+ de051c4b72ac28f90e863d0b04d76f9c99350b9c1ed9a908a4812e153f81de89             2204 main/binary-amd64/Packages
+ 31f88ead34687dab5c0731e007c5586bd955ff017ae1a5095557a9660cd5d9ee             1021 main/binary-amd64/Packages.gz
+ b10a8530cee820d66389e2050123e46064b4ae6e595c129ae1d5ab59be88aa2d             2201 main/binary-arm64/Packages
+ e6e0ad9244ce0094976cc36da487b8a5ecbae9584d2f1539a3d05427f20234a3             1015 main/binary-arm64/Packages.gz
+SHA512:
+ 4ef33a2cff79b2aeb62aa029ce576a61b5e1d653678c59dd6c3dfde2d7d5e6f5ff63ab67c871009d2a7e8531ec2b3af4364fa23bb09ca757e95e2e0c66d4e380             2204 main/binary-amd64/Packages
+ 57ef0559042b781c24116f09a3b904f6ad35739df256fa45ba6670a47c64ef31bafdf254efc65177e00a8790ec166478c776eea605addb757ccb1794525e762a             1021 main/binary-amd64/Packages.gz
+ 96d13d52090376d0ff0b04dc8b3e55fc0d61937bd87f0fe7b4d5ee5de301aece3ecc0d74328bf4945d7ff7f67b3c81c8563c1debb7dbcb42c14ba46cbcedfeec             2201 main/binary-arm64/Packages
+ de177cb304e6ac4501db34035c521000e4ff165c634a11bdade0065bb3690db88f767fc7e253cba8ab4650e1447920b703b04bd880480f39bfa9fb31c192d6ba             1015 main/binary-arm64/Packages.gz
