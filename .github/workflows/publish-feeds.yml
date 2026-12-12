@@ -1,0 +1,92 @@
+# SPDX-FileCopyrightText: 2026 The 2pi Expressions Package Feeds Authors
+# SPDX-License-Identifier: Apache-2.0
+
+name: Publish package feeds
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 4 * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-package-feeds
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: >-
+      github.repository == '2pi-expressions/packages' && github.ref == 'refs/heads/main' &&
+      (github.event_name == 'workflow_dispatch' || vars.PACKAGE_FEEDS_ENABLED == 'true')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Install package index tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes apt-utils createrepo-c libarchive-tools makepkg pacman-package-manager
+      - name: Build and sign package indexes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PACKAGE_SIGNING_SUBKEY: ${{ secrets.PACKAGE_SIGNING_SUBKEY }}
+          PACKAGE_SIGNING_PASSPHRASE: ${{ secrets.PACKAGE_SIGNING_PASSPHRASE }}
+          FORCE_BUILD: ${{ github.event_name == 'workflow_dispatch' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -z "$PACKAGE_SIGNING_SUBKEY" || -z "$PACKAGE_SIGNING_PASSPHRASE" ]]; then
+            echo 'Configure the package signing subkey and passphrase in Actions secrets.' >&2
+            exit 1
+          fi
+          umask 077
+          export GNUPGHOME="$(mktemp -d "$RUNNER_TEMP/package-signing.XXXXXX")"
+          trap 'gpgconf --kill gpg-agent; rm -rf -- "$GNUPGHOME"' EXIT
+          printf '%s\n' "$PACKAGE_SIGNING_SUBKEY" > "$GNUPGHOME/signing-subkey.asc"
+          printf '%s\n' "$PACKAGE_SIGNING_PASSPHRASE" > "$GNUPGHOME/passphrase"
+          unset PACKAGE_SIGNING_SUBKEY PACKAGE_SIGNING_PASSPHRASE
+          gpg --batch --import "$GNUPGHOME/signing-subkey.asc"
+          rm -- "$GNUPGHOME/signing-subkey.asc"
+          force=()
+          if [[ "$FORCE_BUILD" == true ]]; then force+=(--force); fi
+          python3 -B build_feeds.py --site "$RUNNER_TEMP/feed-site" --manifests "$RUNNER_TEMP/feed-manifests" \
+            --passphrase-file "$GNUPGHOME/passphrase" "${force[@]}"
+          if [[ -f "$RUNNER_TEMP/feed-site/feed-state.json" ]]; then
+            echo 'FEED_UPDATED=true' >> "$GITHUB_ENV"
+          fi
+      - name: Install Wrangler
+        if: env.FEED_UPDATED == 'true'
+        run: npm install --prefix "$RUNNER_TEMP/wrangler" --no-save --loglevel=error wrangler@4.173.1
+      - name: Deploy the Linux feeds
+        if: env.FEED_UPDATED == 'true'
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          WRANGLER_SEND_METRICS: 'false'
+        run: |
+          "$RUNNER_TEMP/wrangler/node_modules/.bin/wrangler" pages deploy "$RUNNER_TEMP/feed-site" \
+            --project-name=2pi-expressions-packages --branch=main
+          curl --fail --silent --show-error --retry 5 --retry-all-errors \
+            'https://2pi-expressions-packages.pages.dev/feed-state.json' \
+            --output "$RUNNER_TEMP/deployed-feed-state.json"
+          cmp "$RUNNER_TEMP/deployed-feed-state.json" "$RUNNER_TEMP/feed-site/feed-state.json"
+      - name: Publish the tap and bucket manifests
+        if: env.FEED_UPDATED == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp -R "$RUNNER_TEMP/feed-manifests/Casks" "$RUNNER_TEMP/feed-manifests/bucket" .
+          cp "$RUNNER_TEMP/feed-site/feed-state.json" .
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- Casks bucket feed-state.json
+          git commit -m 'Refresh package feed publication'
+          git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin HEAD:main

@@ -1,0 +1,14 @@
+{
+    "version": "0.2.8.2612100214-beta",
+    "description": "Check and repair Java source layout",
+    "homepage": "https://github.com/2pi-expressions/code-humanizer-java",
+    "license": "Apache-2.0",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/2pi-expressions/code-humanizer-java/releases/download/v0.2.8.2612100214-beta/2pih4j-0.2.8.2612100214-beta-native-windows-x86_64.zip",
+            "hash": "3573803000dd1d3f032e838db75c9712aa96a0a4f894179b7cfbc50f7557fd48"
+        }
+    },
+    "extract_dir": "2pih4j",
+    "bin": "2pih4j.exe"
+}

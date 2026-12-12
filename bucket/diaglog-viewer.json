@@ -1,0 +1,14 @@
+{
+    "version": "0.1.9.2612100214-beta",
+    "description": "Browse diagnostic recordings",
+    "homepage": "https://github.com/2pi-expressions/diaglog",
+    "license": "Apache-2.0",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/2pi-expressions/diaglog/releases/download/v0.1.9.2612100214-beta/diaglog-viewer-0.1.9.2612100214-beta-portable-windows-x86_64.zip",
+            "hash": "c4be6baefd692134f264dfd81145bcab980a80d2a0f94e1ee70cda08db1deb61"
+        }
+    },
+    "extract_dir": "diaglog-viewer",
+    "bin": "diaglog-viewer.exe"
+}
